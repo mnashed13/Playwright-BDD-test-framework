@@ -6,12 +6,12 @@ A premium, state-of-the-art QE test framework combining **Playwright** and **Cuc
 
 ## 🚀 Key Features
 
-* **Native Playwright Runner Speed**: Uses `playwright-bdd` to compile Gherkin `.feature` files into native Playwright test suites. You get 100% of Playwright's parallelization, performance, HTML reports, and debugging tools.
-* **QE-Centric Page Object Model (POM)**: Resilient selectors and actions wrapped inside reusable components for excellent code maintainability.
-* **Separation of Concerns**: Isolated directories for E2E UI tests and HTTP API tests.
-* **Dependency-Injected Fixtures**: Automatic page objects and API client injection using standard Playwright fixtures.
-* **Cross-Browser & Cloud Ready**: Fully integrated with BrowserStack for running cross-platform/browser matrices.
-* **Continuous Integration**: Pre-configured GitHub Actions pipeline with automated browser provisioning and test reports uploads.
+- **Native Playwright Runner Speed**: Uses `playwright-bdd` to compile Gherkin `.feature` files into native Playwright test suites. You get 100% of Playwright's parallelization, performance, HTML reports, and debugging tools.
+- **QE-Centric Page Object Model (POM)**: Resilient selectors and actions wrapped inside reusable components for excellent code maintainability.
+- **Separation of Concerns**: Isolated directories for E2E UI tests and HTTP API tests.
+- **Dependency-Injected Fixtures**: Automatic page objects and API client injection using standard Playwright fixtures.
+- **Cross-Browser & Cloud Ready**: Fully integrated with BrowserStack for running cross-platform/browser matrices.
+- **Continuous Integration**: Pre-configured GitHub Actions pipeline with automated browser provisioning and test reports uploads.
 
 ---
 
@@ -46,19 +46,21 @@ playwright-bdd-test-framework/
 
 ## 🛠️ Prerequisites
 
-* [Node.js](https://nodejs.org/) (v18 or higher recommended)
-* NPM (included with Node.js)
+- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- NPM (included with Node.js)
 
 ---
 
 ## ⚙️ Setup and Installation
 
 1. **Clone & Navigate to the project:**
+
    ```bash
    cd playwright-BDD-test-framework
    ```
 
 2. **Install project dependencies:**
+
    ```bash
    npm install
    ```
@@ -75,26 +77,31 @@ playwright-bdd-test-framework/
 All execution commands automatically compile the Gherkin feature files into TypeScript executable specs prior to running:
 
 ### 1. Run the entire suite (UI + API across Chromium, Firefox, WebKit)
+
 ```bash
 npm run test
 ```
 
 ### 2. Run only E2E UI Tests
+
 ```bash
 npm run test:ui
 ```
 
 ### 3. Run only API Tests
+
 ```bash
 npm run test:api
 ```
 
 ### 4. Run tests with a headed browser
+
 ```bash
 npm run test:headed
 ```
 
 ### 5. Debug tests using the Playwright Inspector
+
 ```bash
 npm run test:debug
 ```
@@ -127,11 +134,11 @@ The pipeline at `.github/workflows/playwright.yml` has **three trigger types** a
 
 ### Triggers
 
-| Trigger | When |
-|---------|------|
-| **Push / PR** | On every push or pull request targeting `main` / `master` |
+| Trigger                 | When                                                                  |
+| ----------------------- | --------------------------------------------------------------------- |
+| **Push / PR**           | On every push or pull request targeting `main` / `master`             |
 | **Scheduled (nightly)** | Every **weekday (Mon–Fri) at midnight UTC** via `cron: '0 0 * * 1-5'` |
-| **Manual dispatch** | From the **Actions** tab → select suite: `all`, `ui`, or `api` |
+| **Manual dispatch**     | From the **Actions** tab → select suite: `all`, `ui`, or `api`        |
 
 ### Pipeline Architecture
 
@@ -150,17 +157,17 @@ The pipeline at `.github/workflows/playwright.yml` has **three trigger types** a
 
 ### Artifacts
 
-| Artifact | Retained |
-|----------|----------|
-| `playwright-report-<browser>` – full HTML report | 14 days |
-| `test-results-<browser>-<run#>` – traces, screenshots, videos (failure only) | 7 days |
+| Artifact                                                                     | Retained |
+| ---------------------------------------------------------------------------- | -------- |
+| `playwright-report-<browser>` – full HTML report                             | 14 days  |
+| `test-results-<browser>-<run#>` – traces, screenshots, videos (failure only) | 7 days   |
 
 ### Email Notifications
 
 GitHub automatically emails the commit author / repo owner when a **scheduled or push-triggered run fails**. To make sure you receive them:
 
 1. Go to **[GitHub Settings → Notifications](https://github.com/settings/notifications)**.
-2. Under **GitHub Actions**, ensure *"Send notifications for failed workflows only"* or *"All activity"* is selected.
+2. Under **GitHub Actions**, ensure _"Send notifications for failed workflows only"_ or _"All activity"_ is selected.
 3. Confirm your account email address is **verified**.
 
 ### Concurrency
@@ -172,12 +179,14 @@ Push / PR runs on the same branch automatically cancel any in-flight run, keepin
 ## 📝 How to Add New Tests
 
 ### Adding a UI Test:
+
 1. **Create a `.feature` file** inside `features/ui/` using `@ui` tags.
 2. **Define a Page Object Model (POM)** class inside `pages/` that contains element locators and page interaction helper methods.
 3. **Register the POM** inside `steps/fixtures.ts` to automatically inject it as a Playwright fixture.
 4. **Write Step Definitions** inside `steps/ui_steps.ts` implementing the step statements and calling the POM methods.
 
 ### Adding an API Test:
+
 1. **Create a `.feature` file** inside `features/api/` using `@api` tags.
 2. Add API endpoint helper methods inside `api/EchoApiClient.ts` (or create a new client helper).
 
@@ -229,6 +238,7 @@ This project is licensed under the **MIT License** – see the `LICENSE` file fo
 **A:** HTML reports are generated in `playwright-report/` after each run.
 
 3. **Write Step Definitions** inside `steps/api_steps.ts` mapping HTTP parameters, payloads, and validating response schemas.
+
 ## 🚀 Project Roadmap
 
 - **v1.1**: Add support for visual regression testing.
@@ -236,3 +246,5 @@ This project is licensed under the **MIT License** – see the `LICENSE` file fo
 - **v2.0**: Provide a CLI wizard for project scaffolding.
 - **v2.1**: Add community plugin system for custom fixtures.
 - **Future**: Explore AI‑generated test suggestions using Gemini.
+
+### Rebase tests
